@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ALFAJR PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="luxury-header">
+            <h1>ALFAJR PRO</h1>
+            <p>Tailoring Management System</p>
+        </header>
+
+        <div class="card">
+            <div class="id-badge">ID: <span id="display-id">----</span></div>
+            <input type="text" id="custName" placeholder="نام مشتری">
+            <input type="tel" id="custPhone" placeholder="شماره تماس">
+        </div>
+
+        <div class="card">
+            <h3>📏 اندازه‌های دقیق</h3>
+            <div class="measurements-grid">
+                <input type="number" id="m_height" placeholder="قد">
+                <div class="row-2"><input type="number" id="m_sh1" placeholder="شانه ۱"><input type="number" id="m_sh2" placeholder="شانه ۲"></div>
+                <div class="row-3"><input type="number" id="m_a1" placeholder="آستین ۱"><input type="number" id="m_a2" placeholder="آستین ۲"><input type="number" id="m_a3" placeholder="آستین ۳"></div>
+                <input type="number" id="m_side" placeholder="بغل">
+                <input type="number" id="m_skirt" placeholder="دامن">
+                <input type="number" id="m_neck" placeholder="گردن">
+                <input type="number" id="m_underarm" placeholder="زیر بغل">
+                <input type="number" id="m_tr" placeholder="شلوار">
+                <input type="number" id="m_cuff" placeholder="پاچه">
+                <input type="number" id="m_waist" placeholder="برِ تمبان">
+                <input type="number" id="m_crotch" placeholder="خشتک">
+                <input type="number" id="m_chak" placeholder="چاک پتی">
+                <input type="number" id="m_count" placeholder="تعداد سفارش">
+                <input type="text" id="m_fabric" placeholder="مقدار تکه">
+            </div>
+        </div>
+
+        <div id="dynamic-models"></div> <div class="card">
+            <h3>💰 بخش مالی و تحویل</h3>
+            <div id="days-container" class="days-flex"></div>
+            <input type="number" id="totalPrice" placeholder="قیمت کل (افغانی)">
+            <div class="check-box">
+                <input type="checkbox" id="isReceived" onchange="togglePay()">
+                <label>مبلغ بیعانه رسید شد؟</label>
+            </div>
+            <input type="number" id="receivedAmt" class="hidden" placeholder="مبلغ رسید شده">
+            <button id="saveBtn" class="gold-btn" onclick="saveAll()">ثبت و چاپ فاکتور</button>
+        </div>
+
+        <div class="card">
+            <input type="text" id="search" placeholder="🔍 جستجو نام یا کد..." oninput="doSearch()">
+            <div id="list"></div>
+        </div>
+    </div>
+
+    <div id="print-zone" class="print-only"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
